@@ -1,0 +1,166 @@
+/* 1. Universal Reset: Faltu gap hatane ke liye */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* 2. Body Setting: Animated Background */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    /* Piche ka mast gradient rang */
+    background: linear-gradient(45deg, #ff00cc, #333399, #00c9ff, #92fe9d);
+    background-size: 400% 400%;
+    animation: gradientMove 10s ease infinite;
+    /* Ye rangon ko chalayega */
+}
+
+/* Animation ka jadoo (Rang ghumane ke liye) */
+@keyframes gradientMove {
+    0% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* 3. Glassmorphism Dabba */
+.glass-container {
+    width: 90%;
+    max-width: 400px;
+    /* Mobile par mast dikhne ke liye */
+    background: rgba(255, 255, 255, 0.1);
+    /* Halka safed transparent rang */
+    backdrop-filter: blur(15px);
+    /* Sheeshe wala dhundhla effect */
+    border-radius: 20px;
+    /* Konon ko gol kiya */
+    padding: 40px 20px;
+    text-align: center;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    /* Sheeshe ki chamak wali line */
+    box-shadow: 0 15px 25px rgba(0, 0, 0, 0.2);
+    /* Dabbe ki parchhai */
+}
+
+/* 4. Profile Photo Setting */
+.profile-pic {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+
+    /* 1. Photo ko thoda neeche khiskane ke liye taaki sirf face aaye */
+    object-position: center 37%;
+
+    /* 2. Photo ko andar se zoom karne ke liye (Aap 1.5 ya 1.8 karke adjust kar sakte hain) */
+    transform: scale(1.5);
+
+    border: 3px solid rgb(0, 0, 0);
+    box-shadow: 0 0 20px rgba(255, 5, 5, 0.626);
+    margin-bottom: 25px;
+    /* Zoom hone par text se na takraye isliye margin badha diya */
+}
+
+
+
+/* 5. Naam aur Details Setting */
+.profile-section h1 {
+    color: white;
+    font-size: 24px;
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+}
+
+.profile-section p {
+    color: #e0e0e0;
+    font-size: 14px;
+    margin-bottom: 30px;
+
+}
+
+/* 6. Buttons ka dhancha */
+.links-section {
+    display: flex;
+    flex-direction: column;
+    /* Buttons ko upar-neeche lagane ke liye */
+    gap: 15px;
+    /* Buttons ke beech ki doori */
+}
+
+/* 7. Button ki styling */
+.link-btn {
+    text-decoration: none;
+    /* Niche aane wali line hatayi */
+    color: white;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 15px 20px;
+    border-radius: 30px;
+    /* Capsule jaisa shape */
+    font-size: 16px;
+    font-weight: bold;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    transition: all 0.3s ease;
+    /* Animation ko smooth karne ke liye */
+}
+
+/* 8. Hover Effect (Mouse aane par kya hoga) */
+.link-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+    transform: translateY(-5px);
+    /* Button thoda upar uthega */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    /* Parchhai dark ho jayegi */
+}
+
+/* Photo par lagatar chalne wala pulse effect */
+.profile-pic {
+    animation: pulseGlow 3s ease-in-out infinite;
+}
+
+@keyframes pulseGlow {
+    0% {
+        box-shadow: 0 0 20px rgb(247, 0, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 35px rgb(0, 0, 0);
+    }
+
+    100% {
+        box-shadow: 0 0 20px rgb(246, 255, 0);
+    }
+}
+
+/* Button ko thoda update kiya taaki shine iske bahar na nikle */
+.link-btn {
+    position: relative;
+    overflow: hidden;
+}
+
+/* Ek nakli chamkili patti banayi button ke andar */
+.link-btn::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transition: 0.5s;
+}
+
+/* Mouse le jaane par patti left se right bhagegi */
+.link-btn:hover::before {
+    left: 100%;
+}
